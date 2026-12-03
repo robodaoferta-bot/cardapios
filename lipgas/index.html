@@ -4,304 +4,165 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LIPGAS - Gas de cozinha 24 horas em Osasco</title>
+<meta name="description" content="Gas de cozinha em Osasco 24 horas. Botijao P13, P8 e P45, Gas do Povo, registro e mangueira. Pague na entrega.">
 <style>
-  :root {
-    --cor-primaria: #e65100;
-    --cor-fundo: #1a1a1a;
-    --cor-card: #2a2a2a;
-    --cor-texto: #f5f5f5;
-    --cor-subtexto: #bbb;
-    --cor-preco: #ffb74d;
-    --cor-promo: #4caf50;
-  }
+  :root { --azul: #0d2c8c; --azul2: #08206b; --laranja: #f7a400; --verde: #1aa34a; --cinza: #f4f6fb; --texto: #1d2433; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background: var(--cor-fundo);
-    color: var(--cor-texto);
-    min-height: 100vh;
-  }
-  .header {
-    background: linear-gradient(135deg, var(--cor-primaria), #b71c1c);
-    text-align: center;
-    padding: 32px 16px 24px;
-  }
-  .header h1 { font-size: 1.8rem; font-weight: 700; }
-  .header p { font-size: 0.95rem; opacity: 0.9; margin-top: 4px; }
-  .header .info { font-size: 0.85rem; opacity: 0.8; margin-top: 8px; }
-  .categorias {
-    display: flex;
-    gap: 8px;
-    padding: 16px;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    position: sticky;
-    top: 0;
-    background: var(--cor-fundo);
-    z-index: 10;
-  }
-  .categorias button {
-    background: var(--cor-card);
-    color: var(--cor-texto);
-    border: 1px solid #444;
-    border-radius: 20px;
-    padding: 8px 16px;
-    font-size: 0.85rem;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  .categorias button.ativo {
-    background: var(--cor-primaria);
-    border-color: var(--cor-primaria);
-    color: #fff;
-  }
-  .secao-titulo {
-    font-size: 1.2rem;
-    font-weight: 700;
-    padding: 24px 16px 8px;
-    color: var(--cor-preco);
-  }
-  .produtos { padding: 0 16px 24px; }
-  .card {
-    background: var(--cor-card);
-    border-radius: 12px;
-    overflow: hidden;
-    margin-bottom: 12px;
-    display: flex;
-    min-height: 110px;
-  }
-  .card img {
-    width: 110px;
-    height: 110px;
-    object-fit: cover;
-    flex-shrink: 0;
-  }
-  .card .info {
-    padding: 12px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    flex: 1;
-    min-width: 0;
-  }
-  .card .nome {
-    font-weight: 600;
-    font-size: 1rem;
-    margin-bottom: 4px;
-  }
-  .card .descricao {
-    font-size: 0.82rem;
-    color: var(--cor-subtexto);
-    line-height: 1.3;
-    margin-bottom: 8px;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  .card .preco {
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--cor-preco);
-  }
-  .card .preco .original {
-    text-decoration: line-through;
-    color: var(--cor-subtexto);
-    font-weight: 400;
-    font-size: 0.85rem;
-    margin-right: 6px;
-  }
-  .card .preco .promo { color: var(--cor-promo); }
-  .sem-foto {
-    width: 110px;
-    height: 110px;
-    flex-shrink: 0;
-    background: #333;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 2rem;
-  }
-  .whatsapp-btn {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    background: #25d366;
-    color: #fff;
-    border: none;
-    border-radius: 50px;
-    padding: 14px 20px;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    z-index: 20;
-  }
-  .whatsapp-btn svg { width: 22px; height: 22px; fill: #fff; }
-  .aviso {
-    margin: 16px 16px 0;
-    background: var(--cor-card);
-    border-left: 4px solid var(--cor-primaria);
-    border-radius: 12px;
-    padding: 14px 16px;
-    font-size: 0.88rem;
-    line-height: 1.45;
-  }
-  .aviso strong { display: block; color: var(--cor-preco); margin-bottom: 6px; }
-  .aviso ul { padding-left: 18px; color: var(--cor-subtexto); }
-  .aviso b { color: var(--cor-texto); }
-  .footer {
-    text-align: center;
-    padding: 24px 16px 80px;
-    color: var(--cor-subtexto);
-    font-size: 0.8rem;
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: var(--texto); background: #fff; }
+  a { color: inherit; text-decoration: none; }
+  .topo { background: var(--azul); color: #fff; position: sticky; top: 0; z-index: 10; }
+  .topo .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; }
+  .marca { font-size: 1.6rem; font-weight: 900; letter-spacing: -0.5px; font-style: italic; }
+  .marca span { color: var(--laranja); }
+  .topo .zap { background: var(--verde); padding: 9px 14px; border-radius: 999px; font-weight: 700; font-size: 0.9rem; white-space: nowrap; }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  .hero { background: linear-gradient(135deg, var(--azul), var(--azul2)); color: #fff; }
+  .hero .wrap { display: grid; grid-template-columns: 1fr; gap: 20px; padding: 28px 16px 32px; align-items: center; }
+  .hero img { width: 100%; max-width: 460px; justify-self: center; border-radius: 18px; display: block; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .hero h1 { font-size: 1.9rem; line-height: 1.15; }
+  .hero h1 b { color: var(--laranja); }
+  .hero p { margin-top: 10px; opacity: .92; }
+  .selos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .selos span { background: rgba(255,255,255,.14); border-radius: 999px; padding: 6px 12px; font-size: .85rem; }
+  .btn { display: inline-block; background: var(--verde); color: #fff; font-weight: 800; padding: 14px 22px; border-radius: 12px; margin-top: 18px; }
+  .btn.laranja { background: var(--laranja); color: var(--azul2); }
+  section { padding: 34px 16px; }
+  h2 { font-size: 1.5rem; color: var(--azul); text-align: center; }
+  .sub { text-align: center; color: #5b6475; margin-top: 6px; font-size: .95rem; }
+  .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 22px; }
+  .card { background: #fff; border: 1px solid #e3e7f0; border-radius: 16px; padding: 16px; text-align: center; display: flex; flex-direction: column; }
+  .card img { width: 100%; aspect-ratio: 1; object-fit: contain; background: var(--cinza); border-radius: 12px; }
+  .card h3 { font-size: 1.05rem; margin-top: 12px; color: var(--azul); }
+  .card p { font-size: .85rem; color: #5b6475; margin-top: 6px; flex: 1; }
+  .card .preco { font-size: 1.5rem; font-weight: 900; margin-top: 10px; color: var(--texto); }
+  .card .preco small { display: block; font-size: .75rem; font-weight: 400; color: #5b6475; }
+  .card .pedir { margin-top: 12px; background: var(--azul); color: #fff; font-weight: 700; padding: 11px; border-radius: 10px; }
+  .povo { background: #eaf7ee; }
+  .povo .caixa { max-width: 720px; margin: 0 auto; background: #fff; border: 2px solid var(--verde); border-radius: 18px; padding: 22px; }
+  .povo h2 { color: var(--verde); }
+  .povo ul { margin: 16px 0 0 18px; line-height: 1.6; }
+  .povo .centro { text-align: center; }
+  .como { background: var(--cinza); }
+  .passos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 22px; }
+  .passo { background: #fff; border-radius: 14px; padding: 18px; }
+  .passo b { display: block; color: var(--azul); margin-bottom: 6px; }
+  .seguranca { max-width: 720px; margin: 0 auto; }
+  .seguranca p { margin-top: 12px; line-height: 1.6; color: #3a4252; }
+  footer { background: var(--azul2); color: #dfe5f5; text-align: center; padding: 28px 16px 90px; font-size: .9rem; line-height: 1.7; }
+  footer .marca { font-size: 1.3rem; color: #fff; }
+  .flutua { position: fixed; right: 16px; bottom: 16px; background: var(--verde); color: #fff; font-weight: 800; padding: 14px 18px; border-radius: 999px; box-shadow: 0 6px 18px rgba(0,0,0,.3); z-index: 20; }
+  @media (min-width: 820px) {
+    .hero .wrap { grid-template-columns: 1.1fr 1fr; padding: 44px 16px; }
+    .hero h1 { font-size: 2.6rem; }
   }
 </style>
 </head>
 <body>
 
-<div class="header">
-  <h1>LIPGAS 🔥</h1>
-  <p>Gas de cozinha entregue na sua porta em Osasco</p>
-  <div class="info">Aberto 24 horas, todos os dias | Av. dos Autonomistas, 1880 - Centro, Osasco</div>
+<header class="topo">
+  <div class="wrap">
+    <div class="marca">LIP<span>GAS</span></div>
+    <a class="zap js-zap" href="#">Pedir no WhatsApp</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Gas de cozinha em Osasco <b>24 horas</b>, na sua porta</h1>
+      <p>Botijao de 13 kg, 8 kg e 45 kg com entrega rapida. Voce so paga quando o gas chegar.</p>
+      <div class="selos">
+        <span>🕒 Aberto 24h, todos os dias</span>
+        <span>🚚 Entrega ate 10 km</span>
+        <span>💳 Pix, credito e debito na entrega</span>
+        <span>🇧🇷 Aqui tem Gas do Povo</span>
+      </div>
+      <a class="btn js-zap" href="#">Pedir meu gas agora</a>
+    </div>
+    <img src="img/banner.jpg" alt="LIPGAS - Botijao de 13 kg e Gas do Povo" onerror="this.style.display='none'">
+  </div>
 </div>
 
-<div class="aviso">
-  <strong>Aqui tem Gas do Povo 🇧🇷</strong>
-  <ul>
-    <li>Somos revenda credenciada do programa <b>Gas do Povo</b> do Governo Federal: recarga <b>gratuita</b> do botijao de 13 kg para familias com direito.</li>
-    <li>Na entrega, informe o <b>CPF do responsavel familiar</b> e o <b>codigo</b> que chega no celular ou no app Gas do Povo. Voce paga so a taxa de entrega.</li>
-    <li>Precisa ter o botijao vazio de 13 kg para trocar.</li>
-    <li>Confira se a sua familia tem direito no app Meu Social / Gas do Povo ou no site do governo.</li>
-  </ul>
-</div>
+<section>
+  <div class="wrap">
+    <h2>Nossos produtos</h2>
+    <p class="sub">Preco do gas na troca do botijao vazio. *Consulte a taxa de entrega.</p>
+    <div class="grade" id="produtos"></div>
+  </div>
+</section>
 
-<div class="aviso">
-  <strong>Como funciona</strong>
-  <ul>
-    <li>O preco do gas e de <b>troca</b>: voce entrega o botijao vazio e recebe o cheio.</li>
-    <li>Nao tem botijao vazio? Tambem vendemos o <b>botijao vazio (vasilhame)</b> de 13 kg.</li>
-    <li>Pagamento <b>so na entrega</b>: Pix, cartao de credito, cartao de debito ou beneficio Gas do Povo.</li>
-    <li>Entregamos ate 10 km da loja. A taxa segue a distancia.</li>
-  </ul>
-</div>
+<section class="povo" id="gas-do-povo">
+  <div class="caixa">
+    <h2>Aqui tem Gas do Povo</h2>
+    <p class="sub">Programa do Governo Federal: recarga gratuita do botijao de 13 kg para familias com direito.</p>
+    <ul>
+      <li>Para familias com o responsavel inscrito no <b>CadUnico</b>.</li>
+      <li>Vale para o <b>botijao de 13 kg</b>, na troca do vazio.</li>
+      <li>Na entrega, informe o <b>CPF do responsavel</b> e o <b>codigo</b> que chega por SMS ou no app Gas do Povo.</li>
+      <li>O gas sai de graca: voce paga so a <b>taxa de entrega</b>, no Pix ou no cartao.</li>
+      <li>Nao sabe se tem direito? Consulte no app <b>Meu Social / Gas do Povo</b> ou pelo CPF no site do programa.</li>
+    </ul>
+    <div class="centro"><a class="btn js-zap" data-msg="Ola! Gostaria de pedir o Gas do Povo" href="#">Pedir Gas do Povo</a></div>
+  </div>
+</section>
 
-<nav class="categorias" id="categorias"></nav>
+<section class="como">
+  <div class="wrap">
+    <h2>Como pedir</h2>
+    <div class="passos">
+      <div class="passo"><b>1. Chame no WhatsApp</b>Diga o que precisa e o endereco de entrega.</div>
+      <div class="passo"><b>2. Confira o pedido</b>A gente manda o resumo com itens, entrega e total para voce confirmar.</div>
+      <div class="passo"><b>3. Receba em casa</b>Entregamos o cheio e levamos o vazio. Pague na entrega.</div>
+    </div>
+  </div>
+</section>
 
-<main id="cardapio"></main>
+<section>
+  <div class="seguranca">
+    <h2>Seguranca em primeiro lugar</h2>
+    <p>Trabalhamos com <b>registro Papaiz</b> com selo do Inmetro e <b>mangueira certificada ABNT</b>. Registro e mangueira vencem em 5 anos: confira a data gravada na sua.</p>
+    <p>Sentiu cheiro de gas? Feche o registro, abra portas e janelas, nao acenda fogo nem mexa em interruptor. Se o cheiro continuar, saia de casa e ligue <b>193</b>.</p>
+  </div>
+</section>
 
-<div class="footer">
-  LIPGAS - Gas de cozinha 24 horas | Entrega ate 10 km (taxa por distancia)<br>
-  Registro e mangueira com selo do Inmetro e norma ABNT. Precos podem sofrer alteracao.
-</div>
+<footer>
+  <div class="marca">LIP<span style="color:#f7a400">GAS</span></div>
+  Gas de cozinha 24 horas em Osasco<br>
+  Av. dos Autonomistas, 1880 - Centro, Osasco/SP<br>
+  Entrega ate 10 km (taxa por distancia) · Pagamento na entrega<br>
+  <small>Loja demonstrativa. Precos podem sofrer alteracao.</small>
+</footer>
 
-<a class="whatsapp-btn" id="btnWhatsapp" href="#">
-  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492l4.638-1.522A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75c-2.115 0-4.088-.656-5.712-1.781l-.41-.258-2.75.903.882-2.684-.278-.438A9.72 9.72 0 012.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75z"/></svg>
-  Fazer pedido
-</a>
+<a class="flutua js-zap" href="#">💬 Fazer pedido</a>
 
 <script>
-var IMG = 'https://robodaoferta-bot.github.io/cardapios/lipgas/img/';
+var IMG = 'img/';
 var CONFIG = {
-  nome: 'LIPGAS',
   whatsapp: '5542992485140',
   mensagem: 'Oi! Quero pedir um gas 🔥',
-  categorias: [
-    {
-      nome: 'Gas de cozinha',
-      emoji: '🔥',
-      itens: [
-        { nome: 'Botijao P13', descricao: 'Gas de cozinha 13 kg, o mais vendido. Troca do botijao vazio', preco: 114.99, imagem: IMG + 'botijao-p13.jpg' },
-        { nome: 'Botijao P8', descricao: 'Gas de cozinha 8 kg, ideal para fogao pequeno e quem mora sozinho. Troca do botijao vazio', preco: 104.99, imagem: IMG + 'botijao-p8.jpg' },
-        { nome: 'Botijao P45', descricao: 'Cilindro de 45 kg para central de gas, comercio e aquecedor. Troca do cilindro vazio', preco: 435.00, imagem: IMG + 'botijao-p45.jpg' }
-      ]
-    },
-    {
-      nome: 'Gas do Povo',
-      emoji: '🇧🇷',
-      itens: [
-        { nome: 'Botijao P13 Gas do Povo', descricao: 'Recarga gratuita do botijao de 13 kg pelo programa do Governo Federal. Paga so a entrega. Precisa do CPF do responsavel e do codigo de validacao', preco: 0, imagem: IMG + 'botijao-p13.jpg' }
-      ]
-    },
-    {
-      nome: 'Botijao vazio',
-      emoji: '🛢️',
-      itens: [
-        { nome: 'Botijao vazio P13 (vasilhame)', descricao: 'So para quem ainda nao tem botijao. Compra uma vez, depois e so trocar', preco: 230.00, imagem: IMG + 'botijao-p13.jpg' }
-      ]
-    },
-    {
-      nome: 'Registro e mangueira',
-      emoji: '🔧',
-      itens: [
-        { nome: 'Registro Papaiz', descricao: 'Regulador de gas Papaiz para botijao de 13 kg, com selo do Inmetro', preco: 49.90, imagem: IMG + 'registro-papaiz.jpg' },
-        { nome: 'Mangueira de gas 80 cm', descricao: 'Mangueira certificada ABNT (NBR 8613), com validade impressa', preco: 19.90, imagem: IMG + 'mangueira-abnt.jpg' },
-        { nome: 'Mangueira de gas 1,20 m', descricao: 'Mangueira certificada ABNT (NBR 8613), com validade impressa', preco: 24.90, imagem: IMG + 'mangueira-abnt.jpg' },
-        { nome: 'Kit registro Papaiz + mangueira 80 cm', descricao: 'Registro Papaiz com mangueira ABNT de 80 cm e abracadeiras. Troca recomendada a cada 5 anos', preco: 64.90, imagem: IMG + 'registro-papaiz.jpg' }
-      ]
-    }
+  produtos: [
+    { nome: 'Botijao P13', desc: 'Gas de cozinha 13 kg, o mais vendido', preco: 114.99, img: 'botijao-p13.jpg' },
+    { nome: 'Botijao P8', desc: 'Gas de cozinha 8 kg, para fogao pequeno e quem mora sozinho', preco: 104.99, img: 'botijao-p8.jpg' },
+    { nome: 'Botijao P45', desc: 'Cilindro de 45 kg para central de gas, comercio e aquecedor', preco: 435.00, img: 'botijao-p45.jpg' },
+    { nome: 'Botijao P13 Gas do Povo', desc: 'Recarga gratuita pelo programa do Governo Federal, na troca do vazio', preco: 0, img: 'botijao-p13.jpg' },
+    { nome: 'Botijao vazio P13 (vasilhame)', desc: 'Para quem ainda nao tem botijao. Compra uma vez, depois e so trocar', preco: 230.00, img: 'botijao-p13.jpg' },
+    { nome: 'Registro Papaiz', desc: 'Regulador de gas para botijao de 13 kg, com selo do Inmetro', preco: 49.90, img: 'registro-papaiz.jpg' },
+    { nome: 'Mangueira de gas 80 cm', desc: 'Certificada ABNT (NBR 8613), validade impressa', preco: 19.90, img: 'mangueira-abnt.jpg' },
+    { nome: 'Mangueira de gas 1,20 m', desc: 'Certificada ABNT (NBR 8613), validade impressa', preco: 24.90, img: 'mangueira-abnt.jpg' },
+    { nome: 'Kit registro Papaiz + mangueira 80 cm', desc: 'Registro com mangueira ABNT de 80 cm e abracadeiras', preco: 64.90, img: 'registro-papaiz.jpg' }
   ]
 };
-function renderCardapio(filtro) {
-  var main = document.getElementById('cardapio');
-  main.innerHTML = '';
-  var cats = filtro ? CONFIG.categorias.filter(function(c) { return c.nome === filtro; }) : CONFIG.categorias;
-  cats.forEach(function(cat) {
-    var titulo = document.createElement('h2');
-    titulo.className = 'secao-titulo';
-    titulo.textContent = cat.emoji + ' ' + cat.nome;
-    main.appendChild(titulo);
-    var container = document.createElement('div');
-    container.className = 'produtos';
-    cat.itens.forEach(function(item) {
-      var card = document.createElement('div');
-      card.className = 'card';
-      var imgHtml = item.imagem
-        ? '<img src="' + item.imagem + '" alt="' + item.nome + '" loading="lazy">'
-        : '<div class="sem-foto">' + cat.emoji + '</div>';
-      var precoHtml = item.promoPreco
-        ? '<span class="original">R$ ' + item.preco.toFixed(2).replace('.', ',') + '</span><span class="promo">R$ ' + item.promoPreco.toFixed(2).replace('.', ',') + '</span>'
-        : (item.preco === 0 ? 'Gratis (paga so a entrega)' : 'R$ ' + item.preco.toFixed(2).replace('.', ','));
-      card.innerHTML = imgHtml + '<div class="info"><div class="nome">' + item.nome + '</div><div class="descricao">' + item.descricao + '</div><div class="preco">' + precoHtml + '</div></div>';
-      container.appendChild(card);
-    });
-    main.appendChild(container);
-  });
-}
-
-function renderCategorias() {
-  var nav = document.getElementById('categorias');
-  var btnTodas = document.createElement('button');
-  btnTodas.textContent = 'Todas';
-  btnTodas.className = 'ativo';
-  btnTodas.onclick = function() {
-    document.querySelectorAll('.categorias button').forEach(function(b) { b.classList.remove('ativo'); });
-    btnTodas.classList.add('ativo');
-    renderCardapio(null);
-  };
-  nav.appendChild(btnTodas);
-  CONFIG.categorias.forEach(function(cat) {
-    var btn = document.createElement('button');
-    btn.textContent = cat.emoji + ' ' + cat.nome;
-    btn.onclick = function() {
-      document.querySelectorAll('.categorias button').forEach(function(b) { b.classList.remove('ativo'); });
-      btn.classList.add('ativo');
-      renderCardapio(cat.nome);
-    };
-    nav.appendChild(btn);
-  });
-}
-
-document.getElementById('btnWhatsapp').href =
-  'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(CONFIG.mensagem);
-
-renderCategorias();
-renderCardapio(null);
+function zap(msg) { return 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg || CONFIG.mensagem); }
+var grade = document.getElementById('produtos');
+CONFIG.produtos.forEach(function(p) {
+  var preco = p.preco === 0 ? 'Gratis<small>paga so a entrega</small>' : 'R$ ' + p.preco.toFixed(2).replace('.', ',') + '<small>*consulte a taxa de entrega</small>';
+  var card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = '<img src="' + IMG + p.img + '" alt="' + p.nome + '" loading="lazy"><h3>' + p.nome + '</h3><p>' + p.desc + '</p><div class="preco">' + preco + '</div>'
+    + '<a class="pedir" href="' + zap('Ola! Quero pedir: ' + p.nome) + '">Pedir</a>';
+  grade.appendChild(card);
+});
+document.querySelectorAll('.js-zap').forEach(function(a) { a.href = zap(a.getAttribute('data-msg')); });
 </script>
 </body>
 </html>
